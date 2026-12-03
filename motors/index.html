@@ -336,6 +336,10 @@ footer{background:var(--deep);border-top:1px solid rgba(212,180,106,.18)}
   html.js .rv{opacity:1;transform:none}
 }
 </style>
+<!-- SuperSei CRM tracking pixel -->
+<script async src="https://api.supersei.com/api/v1/signals/tracker.js?org_slug=palmnpearls"></script>
+<script>/* SuperSei CRM: send once the tracker has loaded (retries for up to 6 s) */
+window.ppTrack=function(e,p,i,n){n=n||0;if(window.IL&&window.IL.track){try{window.IL.track(e,p,i)}catch(x){}}else if(n<20)setTimeout(function(){window.ppTrack(e,p,i,n+1)},300)};</script>
 </head>
 <body>
 
@@ -817,6 +821,8 @@ footer{background:var(--deep);border-top:1px solid rgba(212,180,106,.18)}
     document.getElementById('doneTitle').textContent='Thank you, '+name.split(' ')[0]+'.';
     document.getElementById('doneMsg').textContent=msg;
     document.getElementById('waLink').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg);
+    ppTrack('form_submit',{form:'motors_private_viewing',name,market:'Motors',city:v('fCity').value,car:carSel,viewing_mode:v('fMode').value,
+      preferred_date:when,message:v('fNote').value.trim()},{phone});
     form.hidden=true;done.hidden=false;
     window.open(document.getElementById('waLink').href,'_blank','noopener');
   });

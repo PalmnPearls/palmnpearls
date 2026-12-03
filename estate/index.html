@@ -364,6 +364,10 @@ footer{background:var(--olive);border-top:1px solid rgba(212,180,106,.2)}
   html.js .rv{opacity:1;transform:none}
 }
 </style>
+<!-- SuperSei CRM tracking pixel -->
+<script async src="https://api.supersei.com/api/v1/signals/tracker.js?org_slug=palmnpearls"></script>
+<script>/* SuperSei CRM: send once the tracker has loaded (retries for up to 6 s) */
+window.ppTrack=function(e,p,i,n){n=n||0;if(window.IL&&window.IL.track){try{window.IL.track(e,p,i)}catch(x){}}else if(n<20)setTimeout(function(){window.ppTrack(e,p,i,n+1)},300)};</script>
 </head>
 <body>
 
@@ -895,6 +899,9 @@ const WHATSAPP='971500000000'; // [replace with the Palm & Pearls WhatsApp numbe
       'Market':form.querySelector('input[name="market"]:checked').value,'Purpose':$('fPurpose').value,'Property type':$('fType').value,'Budget':fBudget.value,
       'Timeline':$('fTimeline').value,'Preferred contact':form.querySelector('input[name="pref"]:checked').value,'Message':$('fMsg').value.trim(),
       'Property enquired about':fProp.value,'Page':location.href.split('#')[0],'Lead ID':'PP-'+Date.now().toString(36).toUpperCase()};
+    ppTrack('form_submit',{form:'estate_book_a_viewing',name,country:lead['Country'],market:lead['Market'],purpose:lead['Purpose'],property_type:lead['Property type'],
+      budget:lead['Budget'],timeline:lead['Timeline'],preferred_contact:lead['Preferred contact'],property:lead['Property enquired about'],message:lead['Message'],
+      enquiry_id:lead['Lead ID']},email?{email,phone}:{phone});
     const btn=$('send');btn.disabled=true;btn.textContent='Sending';
     if(SHEET_ENDPOINT){try{await fetch(SHEET_ENDPOINT,{method:'POST',mode:'no-cors',body:new URLSearchParams(lead)})}catch(err){}}
     else console.warn('SHEET_ENDPOINT is not set: this enquiry was not stored.',lead);
